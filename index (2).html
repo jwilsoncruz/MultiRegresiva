@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cuenta regresiva Año Nuevo 2027</title>
+<meta name="claude:search" content="Cuenta regresiva de Año Nuevo 2027 para celular o pantalla grande, con zonas horarias de Latinoamérica que rotan, fuegos artificiales y confeti a medianoche. Tiene modo configuración, ensayo y modo pantalla, con estilo dorado sobre azul noche.">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Montserrat:wght@700;800&family=Jost:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{--n:#061329;--n2:#0e2a4a;--o:#e8c878;--o2:#fff0c2;--c:#ff6b5e;--t:#f6f1e6;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0)}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:radial-gradient(ellipse at 50% 115%,#1d4a63,var(--n2) 35%,var(--n) 75%);color:var(--t);font:300 16px Jost,system-ui,sans-serif;text-align:center;overflow:hidden;transition:background .5s}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+main{height:100%;display:flex;flex-direction:column;justify-content:space-between;gap:10px;padding:14px;overflow:auto}
+h1{font:400 clamp(18px,2.6vw,32px) Marcellus,Georgia,serif;color:var(--o)}
+#city{font:400 clamp(30px,5.5vw,76px)/1.1 Marcellus,Georgia,serif}
+#flag svg{width:clamp(70px,9vw,130px);border-radius:5px;box-shadow:0 0 0 2px var(--o);display:block;margin:6px auto}
+#zones svg{width:36px;display:block;margin:0 auto 4px;border-radius:3px}
+#bar{height:5px;width:min(700px,90%);margin:0 auto 8px;background:#ffffff1f;border-radius:5px}
+#bar i{display:block;height:100%;background:var(--o);border-radius:5px}
+#info,#tip{font-size:clamp(13px,1.6vw,20px)}
+#tip{color:var(--o2);margin-top:4px}
+#uvas{display:none;justify-content:center;gap:1.2vw;margin-top:10px}
+#uvas i{width:min(5vw,34px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e9ffb0,#6e9b24)}
+#uvas i.eaten{opacity:.15}
+.uvas #uvas{display:flex}
+.uvas #tip,.party #bar{display:none}
+#sub{font-size:clamp(14px,2vw,24px);opacity:.8}
+.gold,#clock b,#big,#party strong{font-family:Montserrat,system-ui,sans-serif;font-weight:700;background:linear-gradient(180deg,#fffaf0 30%,#f2d287);-webkit-background-clip:text;background-clip:text;color:transparent}
+#clock{display:flex;justify-content:center;gap:2vw;margin:2vh 0}
+#clock div{min-width:19vw;border-top:1px solid #e8c87855;border-bottom:1px solid #e8c87855;padding:1vh 0}
+#clock b{display:block;font-size:min(10vw,18vh);line-height:1.15;font-variant-numeric:tabular-nums}
+#clock span{font-size:clamp(11px,1.6vw,20px)}
+#big,#party{display:none}
+#big{font-size:min(70vw,55vh);line-height:1.1;animation:beat 1s infinite}
+#party strong{display:block;font-size:min(28vw,36vh);line-height:1.1;animation:beat 1.6s infinite}
+#party p{font:400 clamp(24px,5vw,70px) Marcellus,Georgia,serif}
+@keyframes beat{0%{transform:scale(1.08)}35%,100%{transform:scale(1)}}
+body.final{background:radial-gradient(ellipse at 50% 60%,#6b1f35,#1b0b24 75%)}
+.final #clock b{animation:beat 1s infinite}
+.ten #clock,.party #clock{display:none}
+.ten #big,.party #party{display:block}
+#zones{display:flex;gap:8px;overflow-x:auto;padding:4px;flex:none}
+#zones div{flex:1 0 108px;padding:8px;border-bottom:2px solid #ffffff22;font-size:13px}
+#zones div.on{border-color:var(--o);background:#e8c8781c;color:var(--o2)}
+#zones b{display:block;font-weight:600;font-size:18px}
+nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+button,select,input{font:400 15px Jost,system-ui,sans-serif;color:var(--t);background:#0b1f3b;border:1px solid #e8c87877;border-radius:6px;padding:9px 14px}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--o2)}
+footer{font-size:12px;opacity:.6}
+.screen nav,.screen footer{display:none}
+#exit{display:none;position:fixed;right:10px;bottom:10px;z-index:4;opacity:.3}
+.screen #exit{display:block}
+dialog{color:var(--t);background:#0a1a33;border:1px solid var(--o);border-radius:12px;width:min(560px,94vw);max-height:88vh;padding:20px;text-align:left}
+dialog::backdrop{background:#000b}
+dialog h2{font:400 24px Marcellus,Georgia,serif;color:var(--o);margin-bottom:8px}
+label{display:block;margin:10px 0}
+label>input:not([type=checkbox]),label>select{display:block;width:100%;margin-top:4px}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+#list label{margin:4px 0}
+li{margin:6px 0}
+#clock{perspective:700px}
+#clock div{border:1px solid #e8c87866;border-radius:14px;background:linear-gradient(#1b3a63,#0b1d38 49%,#061329 50%,#102a4c);box-shadow:0 7px 0 #6b4810,0 16px 26px #000a,inset 0 1px 0 #ffffff44;transform:rotateX(8deg)}
+#clock b,#big,#party strong{filter:drop-shadow(0 2px 0 #b07f25) drop-shadow(0 3px 0 #754e12) drop-shadow(0 9px 8px #000b)}
+#city,#party p{text-shadow:0 1px 0 #b07f25,0 3px 0 #6b4810,0 8px 14px #000c}
+#flag svg{transform:perspective(300px) rotateY(-18deg);box-shadow:0 0 0 2px var(--o),6px 8px 14px #000a}
+#uvas i{box-shadow:0 5px 8px #000a}
+button{box-shadow:0 3px 0 #6b4810}button:active{transform:translateY(3px);box-shadow:none}
+.obsreal{color-scheme:normal;background:transparent!important}
+.obsprev{background:repeating-conic-gradient(#555 0 25%,#777 0 50%) 0 0/32px 32px}
+body.obs{background:transparent!important;text-shadow:0 2px 4px #000}
+.obs nav,.obs footer,.obs #exit{display:none}
+.obs.ctrl main>div nav{display:flex}
+.obs #zones div{background:#061329cc;border-radius:8px}
+.obs #zones div.on{background:#6b4810e6}
+.band main{justify-content:flex-end}
+.band header,.band #sub,.band #zones,.band #bar,.band #info,.band #tip,.band #uvas{display:none!important}
+.band section{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:20px;width:max-content;max-width:100%;margin:0 auto;padding:10px 24px 16px;background:#061329e6;border:2px solid var(--o);border-radius:18px;box-shadow:0 8px 0 #6b4810}
+.band #flag svg{width:80px}
+.band #city{font-size:min(3.5vw,6vh)}
+.band #clock{margin:0;gap:10px}
+.band #clock div{min-width:9vw;padding:4px 8px}
+.band #clock b{font-size:min(5vw,9vh)}
+.band #clock span{font-size:12px}
+.band #big{font-size:14vh}
+.band #party strong{font-size:13vh}
+.band #party p{font-size:4vh}
+.obs #clock b,.obs #big,.obs #party strong{text-shadow:none}
+.ten #big{font-size:min(60vw,38vh)}
+.ten #info{display:none}
+.ten #flag svg{width:clamp(60px,6vw,90px)}
+.band.ten #big{font-size:14vh}
+@media(max-height:820px){#flag svg{width:64px}#city{font-size:min(5vw,7vh)}main{padding:8px;gap:6px}#clock{margin:1vh 0}.ten #flag,.party #flag,.party #info{display:none}.ten #big{font-size:min(60vw,32vh)}.party #party strong{font-size:min(28vw,26vh)}#party p{font-size:min(6vw,6vh)}.band.party #flag,.band.ten #flag{display:block}}
+.reloj #clock div:first-child,.reloj #bar,.reloj #info,.reloj #tip{display:none}
+.reloj #clock div{min-width:24vw}
+.band.reloj #clock div{min-width:9vw}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<main>
+<header><h1 id="brand"></h1></header>
+<section>
+<div id="flag"></div>
+<div id="city"></div>
+<p id="sub"></p>
+<div id="clock"><div><b id="d"></b><span>días</span></div><div><b id="h"></b><span>horas</span></div><div><b id="m"></b><span>minutos</span></div><div><b id="s"></b><span>segundos</span></div></div>
+<div id="big" aria-live="assertive"></div>
+<div id="bar"><i></i></div>
+<p id="info"></p>
+<p id="tip"></p>
+<div id="uvas"></div>
+<div id="party"><strong id="year"></strong><p id="msg"></p></div>
+</section>
+<div>
+<div id="zones"></div>
+<nav style="margin-top:10px"><button id="bMode"></button><button id="bScreen">Modo pantalla</button><button id="bObs">Modo OBS</button><button id="bCfg">Configuración</button><button id="bTest">Ensayo</button><button id="bSound"></button><button id="bHelp">Guía rápida</button></nav>
+<footer style="margin-top:8px">Versión 1.3</footer>
+</div>
+</main>
+<button id="exit">Salir de pantalla</button>
+
+<dialog id="cfg">
+<h2>Configuración</h2>
+<label>Título o nombre de tu negocio<input id="cBrand" maxlength="60"></label>
+<label>Mensaje de la fiesta<input id="cMsg" maxlength="60"></label>
+<label>Texto gigante<input id="cYear" maxlength="10"></label>
+<label>Fecha y hora objetivo (hora local de cada ciudad)<input id="cDate" type="datetime-local"></label>
+<label>Zona principal<select id="cMain"></select></label>
+<label>Segundos entre zonas<input id="cRot" type="number" min="3" max="120"></label>
+<label>Fijar la ciudad cuando falten (minutos)<input id="cLock" type="number" min="1" max="30"></label>
+<label>Diseño para OBS<select id="cObs"><option value="full">Pantalla completa</option><option value="band">Banda inferior (sobre tu cámara)</option></select></label>
+<p style="margin-top:12px">Zonas que rotan</p>
+<div id="list"></div>
+<nav><button id="save">Guardar cambios</button><button id="cancel">Cancelar</button></nav>
+</dialog>
+
+<dialog id="help">
+<h2>Guía de inicio rápido</h2>
+<ol>
+<li>En <b>Configuración</b> pon tu título, tu zona principal y las ciudades.</li>
+<li>Toca <b>Ensayo</b> para ver los últimos 15 segundos y la fiesta. Tócalo otra vez para volver a la hora real.</li>
+<li><b>Ver hora actual</b> muestra el reloj rotando por ciudades. Pasa solo a la cuenta regresiva en los últimos minutos.</li>
+<li>Activa el <b>sonido</b> y sube el volumen.</li>
+<li>Toca <b>Modo pantalla</b> y conecta al televisor o proyector. Sal con “Salir de pantalla” o la tecla Esc.</li>
+<li>Deja el equipo enchufado y sin suspensión automática.</li>
+<li><b>OBS:</b> agrega una fuente “Navegador”, marca “Archivo local” y elige el archivo HTML (o déjala sin marcar y pega tu dirección de GitHub Pages). Pon 1920 × 1080. El fondo sale transparente solo. Con “Interactuar” y doble clic aparecen los botones.</li>
+</ol>
+<nav><button onclick="help.close()">Entendido</button></nav>
+</dialog>
+
+<script>
+const $=id=>document.getElementById(id);
+const Z=[['America/La_Paz','Bolivia','BO'],['America/Lima','Perú','PE'],['America/Bogota','Colombia','CO'],['America/Guayaquil','Ecuador','EC'],['America/Caracas','Venezuela','VE'],['America/Asuncion','Paraguay','PY'],['America/Santiago','Chile','CL'],['America/Argentina/Buenos_Aires','Argentina','AR'],['America/Montevideo','Uruguay','UY'],['America/Sao_Paulo','Brasil (São Paulo)','BR'],['America/Panama','Panamá','PA'],['America/Costa_Rica','Costa Rica','CR'],['America/Guatemala','Guatemala','GT'],['America/Mexico_City','México (CDMX)','MX'],['America/Havana','Cuba','CU'],['America/Santo_Domingo','Rep. Dominicana','DO'],['America/New_York','Miami y Nueva York','US'],['Europe/Madrid','España','ES']];
+let cfg={brand:'Juntos recibimos el Año Nuevo',msg:'¡Feliz Año Nuevo!',year:'2027',date:'2027-01-01T00:00',main:'America/La_Paz',rot:8,lock:2,mode:'count',obs:'full',sound:true,zones:['America/La_Paz','America/Lima','America/Bogota','America/Argentina/Buenos_Aires','America/Santiago','America/Mexico_City','America/New_York','Europe/Madrid']};
+try{Object.assign(cfg,JSON.parse(localStorage.getItem('cr27')||'{}'))}catch(e){}
+
+const F={};
+const fmt=tz=>F[tz]||(F[tz]=new Intl.DateTimeFormat('en-US',{timeZone:tz,hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',second:'numeric'}));
+function off(tz,t){const p={};fmt(tz).formatToParts(t).forEach(x=>p[x.type]=+x.value);return Date.UTC(p.year,p.month-1,p.day,p.hour%24,p.minute,p.second)-Math.floor(t/1000)*1000}
+let T={};
+function targets(){T={};const g=Date.parse(cfg.date+'Z');Z.forEach(z=>T[z[0]]=g-off(z[0],g-off(z[0],g)))}
+const info=tz=>Z.find(z=>z[0]===tz);
+const active=()=>[...new Set([cfg.main,...cfg.zones])];
+
+let shift=0,last='',ac;
+const R=(x,y,w,h,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`;
+const O=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
+const G=(p,c)=>`<polygon points="${p}" fill="${c}"/>`;
+const H=s=>s.split(' ').map((c,i,a)=>R(0,i*4/a.length,6,4/a.length+.02,'#'+c)).join('');
+const V=s=>s.split(' ').map((c,i)=>R(i*2,0,2.02,4,'#'+c)).join('');
+const FL={BO:H('d52b1e f9e300 007934'),PE:V('d91023 fff d91023'),CO:H('fcd116 fcd116 003893 ce1126'),EC:H('fd0 fd0 034ea2 ed1c24')+O(3,2,.65,'#8a6a3a'),VE:H('fcd116 00247d cf142b')+'<path d="M1.8 2.6Q3 1.4 4.2 2.6" fill="none" stroke="#fff" stroke-width=".22" stroke-dasharray=".2 .15"/>',PY:H('d52b1e fff 0038a8')+O(3,2,.4,'#7a9a3a'),CL:H('fff d52b1e')+R(0,0,2,2,'#0039a6')+G('1,.4 1.15,.85 1.6,.85 1.24,1.12 1.37,1.55 1,1.3 .63,1.55 .76,1.12 .4,.85 .85,.85','#fff'),AR:H('74acdf fff 74acdf')+O(3,2,.45,'#f6b40e'),UY:H('fff 0038a8 fff 0038a8 fff 0038a8 fff 0038a8 fff')+R(0,0,2.4,2.2,'#fff')+O(1.2,1.1,.65,'#fcd116'),BR:R(0,0,6,4,'#009b3a')+G('3,.4 5.5,2 3,3.6 .5,2','#fedf00')+O(3,2,.9,'#002776'),PA:R(0,0,6,4,'#fff')+R(3,0,3,2,'#d21034')+R(0,2,3,2,'#005293')+O(1.5,1,.45,'#005293')+O(4.5,3,.45,'#d21034'),CR:H('002b7f fff ce1126 ce1126 fff 002b7f'),GT:V('4997d0 fff 4997d0')+O(3,2,.5,'#5a8f3c'),MX:V('006847 fff ce1126')+O(3,2,.5,'#8c6239'),CU:H('002a8f fff 002a8f fff 002a8f')+G('0,0 3,2 0,4','#cf142b')+O(.95,2,.4,'#fff'),DO:R(0,0,6,4,'#002d62')+R(3,0,3,2,'#ce1126')+R(0,2,3,2,'#ce1126')+R(2.6,0,.8,4,'#fff')+R(0,1.6,6,.8,'#fff'),US:H('b22234 fff b22234 fff b22234 fff b22234')+R(0,0,2.8,2.29,'#3c3b6e')+O(.7,.6,.2,'#fff')+O(2,.6,.2,'#fff')+O(1.35,1.15,.2,'#fff')+O(.7,1.7,.2,'#fff')+O(2,1.7,.2,'#fff'),ES:H('aa151b f1bf00 f1bf00 aa151b')};
+const flag=c=>`<svg viewBox="0 0 6 4" role="img" aria-label="Bandera">${FL[c]}</svg>`;
+const TIPS=['Ten listas tus 12 uvas y pide un deseo con cada una','Una maleta junto a la puerta: que el año venga con viajes','Lentejas en el bolsillo para la abundancia','Prenda amarilla para la buena fortuna','Llena las copas y busca a quién abrazar'];
+$('uvas').innerHTML='<i></i>'.repeat(12);
+function tone(f,dur,vol=.2,type='sine',when=0){if(!cfg.sound||!ac)return;const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+when;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+dur)}
+addEventListener('pointerdown',()=>{try{ac=ac||new AudioContext();ac.resume()}catch(e){}});
+
+function pick(now){
+ const a=active(),rem=z=>T[z]-now,m=rem(cfg.main),win=cfg.lock*60000;
+ if(m<=win&&m>-600000)return cfg.main;
+ const near=a.filter(z=>rem(z)<=win&&rem(z)>-60000).sort((x,y)=>rem(x)-rem(y))[0];
+ return near||a[Math.floor(Date.now()/(cfg.rot*1000))%a.length];
+}
+let party=false;
+function tick(){
+ const now=Date.now()+shift,z=pick(now),r=T[z]-now,sec=Math.max(0,Math.ceil(r/1000)),b=document.body.classList;
+ const keep=z===cfg.main?600000:60000;
+ party=r<=0&&r>-keep;
+ const done=r<=-keep;
+ b.toggle('party',party);b.toggle('ten',sec>0&&sec<=10);b.toggle('final',sec>0&&sec<=60);
+ $('city').textContent=info(z)[1];
+ if($('flag').dataset.z!==z){$('flag').dataset.z=z;$('flag').innerHTML=flag(info(z)[2])}
+ b.toggle('uvas',sec>0&&sec<=12);
+ [...$('uvas').children].forEach((u,i)=>u.className=i<=12-sec?'eaten':'');
+ $('bar').firstChild.style.width=Math.min(100,Math.max(0,sec>60?100-r/315360000:(60-sec)/0.6))+'%';
+ $('info').textContent=`Allí son las ${new Date(now+off(z,now)).toISOString().slice(11,19)}. ${active().filter(x=>now>=T[x]).length} de ${active().length} ciudades ya celebran.`;
+ $('tip').textContent=party||done?'':TIPS[Math.floor(now/8000)%TIPS.length];
+ $('sub').textContent=party?'Ya es medianoche':done?'Aquí ya lo celebramos. '+cfg.msg:sec<=10?'¡Todos juntos!':sec<=60?'¡El último minuto!':sec<=300?'Prepara el brindis':'Faltan para la medianoche';
+ const reloj=cfg.mode==='clock'&&(r>cfg.lock*60000||done),L=new Date(now+off(z,now));
+ b.toggle('reloj',reloj);
+ if(reloj)$('sub').textContent=L.toLocaleDateString('es',{timeZone:'UTC',weekday:'long',day:'numeric',month:'long',year:'numeric'});
+ (reloj?[['d',0],['h',L.getUTCHours()],['m',L.getUTCMinutes()],['s',L.getUTCSeconds()]]:[['d',Math.floor(sec/86400)],['h',Math.floor(sec/3600)%24],['m',Math.floor(sec/60)%60],['s',sec%60]]).forEach(([i,v])=>{const t=String(v).padStart(2,'0'),e=$(i);if(e.textContent!==t){e.textContent=t;e.animate?.([{transform:'rotateX(-75deg)',opacity:.3},{transform:'none',opacity:1}],300)}});
+ $('big').textContent=sec;
+ const key=z+(party?'P':sec);
+ if(key!==last){
+  if(party){[523,659,784,1047].forEach((f,i)=>tone(f,1.4,.18,'triangle',i*.14));burst(200)}
+  else if(sec>0&&sec<=10)tone(sec<=3?880:520,.25,.3);
+  else if(sec>0&&sec<=60)tone(110,.12,.25);
+  last=key;
+ }
+ const html=active().sort((p,q)=>T[p]-T[q]).map(x=>{const l=new Date(now+off(x,now));return `<div class="${x===z?'on':''}">${flag(info(x)[2])}${info(x)[1]}<b>${l.toISOString().slice(11,16)}</b>${now>=T[x]?'Ya celebró':'En espera'}</div>`}).join('');
+ if(html!==$('zones').dataset.h){const s=$('zones').scrollLeft;$('zones').innerHTML=$('zones').dataset.h=html;$('zones').scrollLeft=s}
+}
+
+const cv=$('fx'),cx=cv.getContext('2d'),C=['#e8c878','#fff0c2','#ff6b5e','#38c6a0','#5aa9ff','#fff'];
+let P=[],frame=0;
+const size=()=>{cv.width=innerWidth;cv.height=innerHeight};size();addEventListener('resize',size);
+const rnd=(a,b)=>a+Math.random()*(b-a);
+function confetti(n){for(let i=0;i<n&&P.length<900;i++)P.push({x:rnd(0,cv.width),y:rnd(-80,0),vx:rnd(-1,1),vy:rnd(2,5),g:.01,l:400,s:rnd(5,11),a:rnd(0,6),c:C[i%6],k:1})}
+function firework(){const x=rnd(.1,.9)*cv.width,y=rnd(.1,.5)*cv.height,c=C[Math.random()*5|0];for(let i=0;i<70&&P.length<1100;i++){const a=rnd(0,6.28),v=rnd(1,6);P.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,g:.05,l:rnd(40,80),s:3,c})}tone(rnd(60,100),.5,.25,'sawtooth')}
+function burst(n){confetti(n);firework();firework()}
+const stars=Array.from({length:90},()=>[Math.random(),Math.random()*.8,rnd(0,6)]);
+function draw(){
+ frame++;cx.clearRect(0,0,cv.width,cv.height);
+ cx.fillStyle='#fff0c2';if(!document.body.classList.contains('obs'))stars.forEach(s=>{cx.globalAlpha=.15+.2*Math.sin(frame/40+s[2]);cx.fillRect(s[0]*cv.width,s[1]*cv.height,2,2)});
+ if(party){confetti(4);if(frame%35===0)firework()}
+ P=P.filter(p=>--p.l>0&&p.y<cv.height+20);
+ P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=p.g;cx.globalAlpha=Math.min(1,p.l/30);cx.fillStyle=p.c;
+  if(p.k){p.a+=.1;cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2*Math.abs(Math.sin(p.a))+1);cx.restore()}else cx.fillRect(p.x,p.y,p.s,p.s)});
+ cx.globalAlpha=1;requestAnimationFrame(draw);
+}
+
+function labels(){document.body.classList.toggle('band',document.body.classList.contains('obs')&&cfg.obs==='band');$('brand').textContent=cfg.brand;$('msg').textContent=cfg.msg;$('year').textContent=cfg.year;$('bMode').textContent=cfg.mode==='clock'?'Ver cuenta regresiva':'Ver hora actual';$('bSound').textContent=cfg.sound?'Sonido: sí':'Sonido: no'}
+function store(){try{localStorage.setItem('cr27',JSON.stringify(cfg))}catch(e){}}
+$('cMain').innerHTML=Z.map(z=>`<option value="${z[0]}">${z[1]}</option>`).join('');
+$('list').innerHTML=Z.map(z=>`<label><input type="checkbox" value="${z[0]}"> ${z[1]}</label>`).join('');
+const F2=['Brand','Msg','Year','Date','Main','Rot','Lock','Obs'];
+$('bCfg').onclick=()=>{F2.forEach(n=>$('c'+n).value=cfg[n.toLowerCase()]);document.querySelectorAll('#list input').forEach(i=>i.checked=cfg.zones.includes(i.value));$('cfg').showModal()};
+$('cancel').onclick=()=>$('cfg').close();
+$('save').onclick=()=>{F2.forEach(n=>{const k=n.toLowerCase(),v=$('c'+n).value;if(v)cfg[k]=v});cfg.rot=Math.max(3,+cfg.rot||8);cfg.lock=Math.max(1,+cfg.lock||2);cfg.zones=[...document.querySelectorAll('#list input:checked')].map(i=>i.value);shift=0;$('bTest').textContent='Ensayo';store();targets();labels();$('cfg').close()};
+$('bTest').onclick=()=>{shift=shift?0:T[cfg.main]-Date.now()-15000;P=[];last='';$('bTest').textContent=shift?'Terminar ensayo':'Ensayo'};
+$('bMode').onclick=()=>{cfg.mode=cfg.mode==='clock'?'count':'clock';store();labels();tick()};
+$('bSound').onclick=()=>{cfg.sound=!cfg.sound;store();labels()};
+$('bHelp').onclick=()=>$('help').showModal();
+let lock;
+async function wake(){try{lock=await navigator.wakeLock.request('screen')}catch(e){}}
+function screenMode(on){document.body.classList.toggle('screen',on);if(on){document.documentElement.requestFullscreen?.().catch(()=>{});wake()}else{if(document.fullscreenElement)document.exitFullscreen();lock?.release()}}
+$('bScreen').onclick=()=>screenMode(true);
+$('exit').onclick=()=>screenMode(false);
+const isObs=!!window.obsstudio||/obs/.test(location.search+location.hash);
+function obsMode(on){document.body.classList.toggle('obs',on);document.documentElement.classList.toggle(isObs?'obsreal':'obsprev',on);labels()}
+$('bObs').onclick=()=>obsMode(!document.body.classList.contains('obs'));
+addEventListener('dblclick',()=>{if(!document.body.classList.contains('obs'))return;if(isObs)document.body.classList.toggle('ctrl');else obsMode(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'){screenMode(false);if(!isObs)obsMode(false)}});
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)screenMode(false)});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&document.body.classList.contains('screen'))wake()});
+targets();labels();if(isObs){obsMode(true);try{ac=new AudioContext()}catch(e){}}tick();setInterval(tick,200);draw();
+</script>
+</body>
+</html>
