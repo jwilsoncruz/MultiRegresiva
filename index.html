@@ -24,7 +24,7 @@ main{height:100%;display:flex;flex-direction:column;justify-content:space-betwee
 h1{font:400 clamp(18px,2.6vw,32px) Marcellus,Georgia,serif;color:var(--o)}
 #city{font:400 clamp(30px,5.5vw,76px)/1.1 Marcellus,Georgia,serif}
 #flag svg{width:clamp(70px,9vw,130px);border-radius:5px;box-shadow:0 0 0 2px var(--o);display:block;margin:6px auto}
-#zones svg{width:36px;display:block;margin:0 auto 4px;border-radius:3px}
+#zones svg{width:54px;display:block;margin:0 auto 4px;border-radius:3px}
 #bar{height:5px;width:min(700px,90%);margin:0 auto 8px;background:#ffffff1f;border-radius:5px}
 #bar i{display:block;height:100%;background:var(--o);border-radius:5px}
 #info,#tip{font-size:clamp(13px,1.6vw,20px)}
@@ -50,7 +50,7 @@ body.final{background:radial-gradient(ellipse at 50% 60%,#6b1f35,#1b0b24 75%)}
 .ten #clock,.party #clock{display:none}
 .ten #big,.party #party{display:block}
 #zones{display:flex;gap:8px;overflow-x:auto;padding:4px;flex:none}
-#zones div{flex:1 0 108px;padding:8px;border-bottom:2px solid #ffffff22;font-size:13px}
+#zones div{flex:1 0 88px;padding:8px;border-bottom:2px solid #ffffff22;font-size:13px}
 #zones div.on{border-color:var(--o);background:#e8c8781c;color:var(--o2)}
 #zones b{display:block;font-weight:600;font-size:18px}
 nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
@@ -149,7 +149,7 @@ canvas#gc{position:static;width:100%;height:auto;display:block;filter:drop-shado
 <div>
 <div id="zones"></div>
 <nav style="margin-top:10px"><button id="bWorld">Recorrido mundial</button><button id="bGlobe">Ocultar globo</button><button id="bMode"></button><button id="bScreen">Modo pantalla</button><button id="bObs">Modo OBS</button><button id="bCfg">Configuración</button><button id="bTest">Ensayo</button><button id="bSound"></button><button id="bHelp">Guía rápida</button></nav>
-<footer style="margin-top:8px"><span style="display:block;font:700 clamp(15px,2vw,26px) Montserrat,system-ui,sans-serif;color:var(--o2);opacity:1">En tu TV escribe: n9.cl/cq54c</span>Versión 1.8, 25/12/2026 04:01 (Bolivia). Un producto de <a href="https://jwilsoncruz.github.io/JedisWebSolutions/" target="_blank" rel="noopener" style="color:var(--o);font-weight:600">Jedis Web Solution</a></footer>
+<footer style="margin-top:8px"><span style="display:block;font:700 clamp(15px,2vw,26px) Montserrat,system-ui,sans-serif;color:var(--o2);opacity:1">En tu TV escribe: n9.cl/cq54c</span>Versión 1.9, 26/12/2026 21:55 (Bolivia). Un producto de <a href="https://jwilsoncruz.github.io/JedisWebSolutions/" target="_blank" rel="noopener" style="color:var(--o);font-weight:600">Jedis Web Solution</a></footer>
 </div>
 </main>
 <button id="exit">Salir de pantalla</button>
@@ -223,6 +223,7 @@ const G=(p,c)=>`<polygon points="${p}" fill="${c}"/>`;
 const H=s=>s.split(' ').map((c,i,a)=>R(0,i*4/a.length,6,4/a.length+.02,'#'+c)).join('');
 const V=s=>s.split(' ').map((c,i)=>R(i*2,0,2.02,4,'#'+c)).join('');
 const FL={BO:H('d52b1e f9e300 007934'),PE:V('d91023 fff d91023'),CO:H('fcd116 fcd116 003893 ce1126'),EC:H('fd0 fd0 034ea2 ed1c24')+O(3,2,.65,'#8a6a3a'),VE:H('fcd116 00247d cf142b')+'<path d="M1.8 2.6Q3 1.4 4.2 2.6" fill="none" stroke="#fff" stroke-width=".22" stroke-dasharray=".2 .15"/>',PY:H('d52b1e fff 0038a8')+O(3,2,.4,'#7a9a3a'),CL:H('fff d52b1e')+R(0,0,2,2,'#0039a6')+G('1,.4 1.15,.85 1.6,.85 1.24,1.12 1.37,1.55 1,1.3 .63,1.55 .76,1.12 .4,.85 .85,.85','#fff'),AR:H('74acdf fff 74acdf')+O(3,2,.45,'#f6b40e'),UY:H('fff 0038a8 fff 0038a8 fff 0038a8 fff 0038a8 fff')+R(0,0,2.4,2.2,'#fff')+O(1.2,1.1,.65,'#fcd116'),BR:R(0,0,6,4,'#009b3a')+G('3,.4 5.5,2 3,3.6 .5,2','#fedf00')+O(3,2,.9,'#002776'),PA:R(0,0,6,4,'#fff')+R(3,0,3,2,'#d21034')+R(0,2,3,2,'#005293')+O(1.5,1,.45,'#005293')+O(4.5,3,.45,'#d21034'),CR:H('002b7f fff ce1126 ce1126 fff 002b7f'),GT:V('4997d0 fff 4997d0')+O(3,2,.5,'#5a8f3c'),MX:V('006847 fff ce1126')+O(3,2,.5,'#8c6239'),CU:H('002a8f fff 002a8f fff 002a8f')+G('0,0 3,2 0,4','#cf142b')+O(.95,2,.4,'#fff'),DO:R(0,0,6,4,'#002d62')+R(3,0,3,2,'#ce1126')+R(0,2,3,2,'#ce1126')+R(2.6,0,.8,4,'#fff')+R(0,1.6,6,.8,'#fff'),US:H('b22234 fff b22234 fff b22234 fff b22234')+R(0,0,2.8,2.29,'#3c3b6e')+O(.7,.6,.2,'#fff')+O(2,.6,.2,'#fff')+O(1.35,1.15,.2,'#fff')+O(.7,1.7,.2,'#fff')+O(2,1.7,.2,'#fff'),ES:H('aa151b f1bf00 f1bf00 aa151b')};
+const AB={BO:'BOL',PE:'PER',CO:'COL',EC:'ECU',VE:'VEN',PY:'PAR',CL:'CHI',AR:'ARG',UY:'URU',BR:'BRA',PA:'PAN',CR:'CRC',GT:'GUA',MX:'MEX',CU:'CUB',DO:'DOM',US:'USA',ES:'ESP'};
 const flag=c=>`<svg viewBox="0 0 6 4" role="img" aria-label="Bandera">${FL[c]}</svg>`;
 const TIPS=['Ten listas tus 12 uvas y pide un deseo con cada una','Una maleta junto a la puerta: que el año venga con viajes','Lentejas en el bolsillo para la abundancia','Prenda amarilla para la buena fortuna','Llena las copas y busca a quién abrazar'];
 $('uvas').innerHTML='<i></i>'.repeat(12);
@@ -265,7 +266,7 @@ function tick(){
   else if(sec>0&&sec<=60)tone(110,.12,.25);
   last=key;
  }
- const html=active().sort((p,q)=>T[p]-T[q]).map(x=>{const l=new Date(now+off(x,now));return `<div class="${x===z?'on':''}">${flag(info(x)[2])}${info(x)[1]}<b>${l.toISOString().slice(11,16)}</b>${now>=T[x]?'Ya celebró':'En espera'}</div>`}).join('');
+ const html=active().sort((p,q)=>T[p]-T[q]).map(x=>{const l=new Date(now+off(x,now));return `<div class="${x===z?'on':''}">${flag(info(x)[2])}<strong style="display:block;font-size:17px;letter-spacing:1px">${AB[info(x)[2]]}</strong><b>${l.toISOString().slice(11,16)}</b>${now>=T[x]?'Ya celebró':'En espera'}</div>`}).join('');
  if(html!==$('zones').dataset.h){const s=$('zones').scrollLeft;$('zones').innerHTML=$('zones').dataset.h=html;$('zones').scrollLeft=s}
 }
 
