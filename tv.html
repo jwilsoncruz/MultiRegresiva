@@ -30,6 +30,7 @@ footer{font-size:1.8vh;margin-top:1vh}a{color:#e8c878}
 i.c{position:fixed;top:-3vh;width:1vw;height:2vh;display:none;animation:caer 4s linear infinite}
 .party i.c{display:block}
 @keyframes caer{to{transform:translateY(106vh) rotate(360deg)}}
+.lim footer,.lim #bT,.lim #bS,.lim #bH{display:none}.lim #bF{position:fixed;right:1vw;bottom:1vh;opacity:.35}
 </style></head><body>
 <h1 id="brand"></h1>
 <main><div id="flag"></div><div id="city"></div><p id="sub"></p>
@@ -38,7 +39,7 @@ i.c{position:fixed;top:-3vh;width:1vw;height:2vh;display:none;animation:caer 4s 
 <div id="uvas"></div></main>
 <div><div id="zones"></div>
 <p style="margin-top:1vh"><button id="bT" autofocus>Ensayo</button><button id="bS">Activar sonido</button><button id="bF">Pantalla completa</button><button id="bH">Guía rápida</button></p>
-<footer>Versión TV lite 1.0, 26/12/2026 21:43 (Bolivia). Un producto de <a href="https://jwilsoncruz.github.io/JedisWebSolutions/">Jedis Web Solution</a></footer></div>
+<footer>Versión TV lite 1.1, 26/12/2026 21:52 (Bolivia). Un producto de <a href="https://jwilsoncruz.github.io/JedisWebSolutions/">Jedis Web Solution</a></footer></div>
 <div id="help">1. Presiona OK en <b>Pantalla completa</b>.<br>2. Presiona <b>Activar sonido</b>.<br>3. Prueba con <b>Ensayo</b> y vuelve a presionarlo para salir.<br>4. Revisa que la hora del televisor sea correcta.<br><br>Presiona Guía rápida otra vez para cerrar.</div>
 <script>
 const $=id=>document.getElementById(id);
@@ -77,7 +78,10 @@ $('brand').textContent=cfg.brand;$('msg').textContent=cfg.msg;$('year').textCont
 for(let i=0;i<24;i++){const c=document.createElement('i');c.className='c';c.style.left=i*4.2+'vw';c.style.background=['#e8c878','#ff6b5e','#38c6a0','#5aa9ff'][i%4];c.style.animationDelay=-(i*7%24)/6+'s';document.body.appendChild(c)}
 $('bT').onclick=()=>{shift=shift?0:T(cfg.main)-Date.now()-15000;last='';$('bT').textContent=shift?'Terminar ensayo':'Ensayo';tick()};
 $('bS').onclick=()=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();beep(660,.2);$('bS').textContent='Sonido activado'}catch(e){$('bS').textContent='TV sin sonido web'}};
-$('bF').onclick=()=>{const d=document.documentElement,f=d.requestFullscreen||d.webkitRequestFullscreen;if(f)f.call(d)};
+function full(on){const d=document,e=d.documentElement;e.className=on?'lim':'';$('bF').textContent=on?'Salir':'Pantalla completa';$('bF').focus();
+ try{const f=on?e.requestFullscreen||e.webkitRequestFullscreen:(d.fullscreenElement||d.webkitFullscreenElement)&&(d.exitFullscreen||d.webkitExitFullscreen);if(f){const q=f.call(on?e:d);if(q&&q.catch)q.catch(()=>{})}}catch(x){}}
+$('bF').onclick=()=>full(document.documentElement.className!=='lim');
+document.addEventListener('keydown',k=>{if(k.key==='Escape')full(false)});
 $('bH').onclick=()=>{const h=$('help');h.style.display=h.style.display==='block'?'none':'block'};
 tick();setInterval(tick,250);
 </script></body></html>
