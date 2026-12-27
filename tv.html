@@ -21,8 +21,8 @@ svg{width:11vh;display:block;margin:0 auto}
 #big{font-size:36vh}#party b{font-size:28vh;display:block}#party p{font-size:6vh}
 .ten #clock,.party #clock{display:none}.ten #big,.party #party{display:block}
 #uvas{height:4vh;font-size:4vh;color:#9ccc3c}
-#zones{display:flex;justify-content:center;font-size:2vh}
-#zones div{width:12vw;padding:1vh 0}#zones div.on{background:#4a3410}#zones svg{width:5vh}
+#zones{display:flex;justify-content:center;font-size:2.8vh}
+#zones div{width:12vw;padding:1vh 0}#zones div.on{background:#4a3410}#zones svg{width:8vh}
 button{font-size:2.2vh;margin:0 4px;padding:1vh 1.5vw;background:#0b1f3b;color:#fff;border:2px solid #e8c87877;border-radius:8px}
 button:focus{border-color:#fff;background:#6b4810}
 footer{font-size:1.8vh;margin-top:1vh}a{color:#e8c878}
@@ -39,7 +39,7 @@ i.c{position:fixed;top:-3vh;width:1vw;height:2vh;display:none;animation:caer 4s 
 <div id="uvas"></div></main>
 <div><div id="zones"></div>
 <p style="margin-top:1vh"><button id="bT" autofocus>Ensayo</button><button id="bS">Activar sonido</button><button id="bF">Pantalla completa</button><button id="bH">Guía rápida</button></p>
-<footer>Versión TV lite 1.1, 26/12/2026 21:52 (Bolivia). Un producto de <a href="https://jwilsoncruz.github.io/JedisWebSolutions/">Jedis Web Solution</a></footer></div>
+<footer>Versión TV lite 1.2, 26/12/2026 21:55 (Bolivia). Un producto de <a href="https://jwilsoncruz.github.io/JedisWebSolutions/">Jedis Web Solution</a></footer></div>
 <div id="help">1. Presiona OK en <b>Pantalla completa</b>.<br>2. Presiona <b>Activar sonido</b>.<br>3. Prueba con <b>Ensayo</b> y vuelve a presionarlo para salir.<br>4. Revisa que la hora del televisor sea correcta.<br><br>Presiona Guía rápida otra vez para cerrar.</div>
 <script>
 const $=id=>document.getElementById(id);
@@ -52,6 +52,7 @@ const FL={BO:H('d52b1e f9e300 007934'),PE:V('d91023 fff d91023'),CO:H('fcd116 fc
 const Z={'America/La_Paz':['Bolivia','BO',-4],'America/Lima':['Perú','PE',-5],'America/Bogota':['Colombia','CO',-5],'America/Guayaquil':['Ecuador','EC',-5],'America/Caracas':['Venezuela','VE',-4],'America/Asuncion':['Paraguay','PY',-3],'America/Santiago':['Chile','CL',-3],'America/Argentina/Buenos_Aires':['Argentina','AR',-3],'America/Montevideo':['Uruguay','UY',-3],'America/Sao_Paulo':['Brasil','BR',-3],'America/Panama':['Panamá','PA',-5],'America/Costa_Rica':['Costa Rica','CR',-6],'America/Guatemala':['Guatemala','GT',-6],'America/Mexico_City':['México','MX',-6],'America/Havana':['Cuba','CU',-5],'America/Santo_Domingo':['Rep. Dominicana','DO',-4],'America/New_York':['Miami y Nueva York','US',-5],'Europe/Madrid':['España','ES',1]};
 const cfg={brand:'Juntos recibimos el Año Nuevo',msg:'¡Feliz Año Nuevo!',year:'2027',date:'2027-01-01T00:00',main:'America/La_Paz',rot:8,lock:2,zones:['America/La_Paz','America/Lima','America/Bogota','America/Argentina/Buenos_Aires','America/Santiago','America/Mexico_City','America/New_York','Europe/Madrid']};
 try{Object.assign(cfg,JSON.parse(localStorage.getItem('cr27')||'{}'))}catch(e){}
+const AB={BO:'BOL',PE:'PER',CO:'COL',EC:'ECU',VE:'VEN',PY:'PAR',CL:'CHI',AR:'ARG',UY:'URU',BR:'BRA',PA:'PAN',CR:'CRC',GT:'GUA',MX:'MEX',CU:'CUB',DO:'DOM',US:'USA',ES:'ESP'};
 const base=Date.parse(cfg.date+':00Z'),T=z=>base-Z[z][2]*36e5,flag=c=>'<svg viewBox="0 0 6 4">'+FL[c]+'</svg>';
 const all=[cfg.main].concat(cfg.zones.filter(z=>z!==cfg.main)).sort((a,b)=>T(a)-T(b));
 let shift=0,ac=null,last='',zh='';
@@ -71,7 +72,7 @@ function tick(){
  set('big',sec);set('uvas',sec>0&&sec<=12?'● '.repeat(sec):'');
  const key=z+(party?'P':sec);
  if(key!==last){last=key;if(party)beep(1047,1.2);else if(sec>0&&sec<=10)beep(sec<=3?880:520,.2)}
- const h=all.map(x=>{const t=new Date(now+Z[x][2]*36e5).toISOString().slice(11,16);return '<div class="'+(x===z?'on':'')+'">'+flag(Z[x][1])+Z[x][0]+'<br>'+t+'</div>'}).join('');
+ const h=all.map(x=>{const t=new Date(now+Z[x][2]*36e5).toISOString().slice(11,16);return '<div class="'+(x===z?'on':'')+'">'+flag(Z[x][1])+'<b style="display:block">'+AB[Z[x][1]]+'</b>'+t+'</div>'}).join('');
  if(h!==zh)$('zones').innerHTML=zh=h;
 }
 $('brand').textContent=cfg.brand;$('msg').textContent=cfg.msg;$('year').textContent=cfg.year;
