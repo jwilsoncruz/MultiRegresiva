@@ -105,7 +105,8 @@ body.obs{background:transparent!important;text-shadow:0 2px 4px #000}
 .reloj #clock div{min-width:24vw}
 .band.reloj #clock div{min-width:9vw}
 #world{display:none;flex:1;min-height:120px;overflow:auto;text-align:left}
-#wnext{font:400 clamp(17px,2.4vw,30px) Marcellus,Georgia,serif;text-align:center;color:var(--o2);position:sticky;top:0;z-index:1;background:#061329;padding:6px 0}
+#wnext{font:400 clamp(17px,2.4vw,30px) Marcellus,Georgia,serif;text-align:center;color:var(--o2);padding:4px 0}
+#whead{position:sticky;top:0;z-index:1;background:#061329;padding-bottom:2px}
 #wlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:10px;align-items:start}
 #wlist h3{grid-column:1/-1;font:400 22px Marcellus,Georgia,serif;color:var(--o);border-bottom:1px solid #e8c87855;margin-top:8px}
 #wlist article{background:#0b1d38e6;border:1px solid #e8c87844;border-radius:12px;padding:10px;box-shadow:0 4px 0 #6b4810}
@@ -129,6 +130,10 @@ canvas#gc{position:static;width:100%;height:auto;display:block;filter:drop-shado
 #wfest b{display:block;font:800 clamp(34px,7vw,88px) Montserrat,system-ui,sans-serif;color:var(--o2)}
 #wfest p{font:400 clamp(16px,2.4vw,30px) Marcellus,Georgia,serif}
 .world.fest:not(.band) #wfest{display:block;animation:beat 1.4s infinite}
+#wfind{display:block;margin:0 auto 8px;width:min(360px,100%);border:2px solid var(--o)}
+#wlist article,#wlist span{cursor:pointer}
+#wlist article.sel{outline:3px solid #ff9f5a;opacity:1}
+#wlist span.on{background:#ffd766;color:#061329;border-radius:5px;padding:0 5px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
@@ -150,11 +155,11 @@ canvas#gc{position:static;width:100%;height:auto;display:block;filter:drop-shado
 <div id="uvas"></div>
 <div id="party"><strong id="year"></strong><p id="msg"></p></div>
 </section>
-<div id="world"><h2 id="wnext"></h2><div id="wlist"></div></div>
+<div id="world"><div id="whead"><h2 id="wnext"></h2><select id="wfind" aria-label="Busca tu país"></select></div><div id="wlist"></div></div>
 <div>
 <div id="zones"></div>
 <nav style="margin-top:10px"><button id="bWorld">Recorrido mundial</button><button id="bGlobe">Ocultar globo</button><button id="bMode"></button><button id="bScreen">Modo pantalla</button><button id="bObs">Modo OBS</button><button id="bCfg">Configuración</button><button id="bTest">Ensayo</button><button id="bSound"></button><button id="bHelp">Guía rápida</button></nav>
-<footer style="margin-top:8px"><span style="display:block;font:700 clamp(15px,2vw,26px) Montserrat,system-ui,sans-serif;color:var(--o2);opacity:1">En tu TV escribe: n9.cl/cq54c</span>Versión 2.0, 31/12/2026 07:37 (Bolivia). Un producto de <a href="https://jwilsoncruz.github.io/JedisWebSolutions/" target="_blank" rel="noopener" style="color:var(--o);font-weight:600">Jedis Web Solution</a></footer>
+<footer style="margin-top:8px"><span style="display:block;font:700 clamp(15px,2vw,26px) Montserrat,system-ui,sans-serif;color:var(--o2);opacity:1">En tu TV escribe: n9.cl/cq54c</span>Versión 2.1, 31/12/2026 08:05 (Bolivia). Un producto de <a href="https://jwilsoncruz.github.io/JedisWebSolutions/" target="_blank" rel="noopener" style="color:var(--o);font-weight:600">Jedis Web Solution</a></footer>
 </div>
 </main>
 <button id="exit">Salir de pantalla</button>
@@ -183,6 +188,7 @@ canvas#gc{position:static;width:100%;height:auto;display:block;filter:drop-shado
 <li><b>Recorrido mundial</b> ordena los países por tandas, del primero al último en festejar, con la hora de tu zona principal.</li>
 <li>El <b>globo</b> gira hacia el país destacado y pinta en dorado los que ya celebraron.</li>
 <li>Para verla en un televisor, abre su navegador y escribe <b>n9.cl/cq54c</b>.</li>
+<li>En el recorrido, elige tu país en <b>Busca tu país</b> o toca una tanda para verla en el globo.</li>
 <li>En <b>Recorrido mundial</b>, toca <b>Ensayo</b> para ver la fiesta de la siguiente tanda.</li>
 <li>Activa el <b>sonido</b> y sube el volumen.</li>
 <li>Toca <b>Modo pantalla</b> y conecta al televisor o proyector. Sal con “Salir de pantalla” o la tecla Esc.</li>
@@ -340,9 +346,15 @@ function drawGlobe(ms){
  if(ms-gt<33||!$('globe').offsetWidth)return;gt=ms;
  const now=Date.now()+shift,all=groups().flatMap(x=>x.c.map(([c,l])=>({c,l,t:x.t})));
  let e;
- if(document.body.classList.contains('world')&&Date.now()<festEnd){const x=festList[Math.floor(ms/1500)%festList.length];e={c:x[0],l:x[1]||null}}
- else if(document.body.classList.contains('world'))e=all[Math.floor(ms/2500)%all.length];
- else{const z=info(cur||cfg.main);e={c:z[2],l:null,t:T[z[0]]}}
+ let group=[],ti=-1,tj=0;
+ if(document.body.classList.contains('world')){
+  const G=groups(),user=sel&&Date.now()<sel.u;
+  ti=Date.now()<festEnd?festI:user?sel.i:nextI;group=G[ti].c;
+  tj=user&&sel.j!==null&&Date.now()>=festEnd?sel.j:Math.floor(ms/2000)%group.length;
+  e={c:group[tj][0],l:group[tj][1]||null,t:G[ti].t};
+ }else{const zz=info(cur||cfg.main);e={c:zz[2],l:null,t:T[zz[0]]}}
+ const key=ti<0?'':ti+':'+tj;
+ if(key!==(shown?shown.i+':'+shown.j:'')){shown=ti<0?null:{i:ti,j:tj};mark()}
  const P={'Sídney y Melbourne':[149,-35],'Adelaida':[138.6,-34.9],'Brisbane':[153,-27.5],'Darwin':[131,-12.5],'Perth':[116,-32],'Kamchatka':[159,56],'Moscú':[37.6,55.7],'Nueva York y Miami':[-76,36],'Chicago':[-87.6,41.9],'Denver':[-105,39.7],'Los Ángeles':[-118,34],'Alaska':[-150,63],'Hawái':[-157.8,21.3],'Toronto':[-79,43.7],'Calgary':[-114,51],'Vancouver':[-123,49],'Terranova':[-56,49],'Tijuana':[-117,32.5],'Manaos':[-60,-3],'Brasilia y São Paulo':[-47,-18],'Fernando de Noronha':[-32.4,-3.8],'Azores':[-28,38.5],'Islas de la Línea':[-157.4,1.9],'Tarawa':[173,1.4],'Islas Chatham':[-176.5,-44],'Bali':[115,-8.4],'Yakarta':[106.8,-6.2],'Islas Marquesas':[-140,-9],'Tahití':[-149.5,-17.6]};
  const p=P[e.l]||GEO.PT[e.c];
  const dl=((-p[0]-rot[0])%360+540)%360-180;rot=[rot[0]+dl*.09,rot[1]+(-p[1]*.7-rot[1])*.09];
@@ -353,17 +365,34 @@ function drawGlobe(ms){
  fill({type:'Sphere'},sea);line(grat,'#ffffff1c',1);
  const lit=new Set(all.filter(x=>x.t<=now).map(x=>GEO.N[x.c]));
  landF.forEach(f=>{fill(f,lit.has(f.id)?'#b98d35':'#4c8a78');line(f,'#06132988',1)});
+ group.forEach(([c])=>{const f=byCode(c);if(f){fill(f,'#ff9f5a');line(f,'#fff',1)}else{const q=GEO.PT[c];if(q&&d3.geoDistance(q,[-rot[0],-rot[1]])<1.5){const [x,y]=proj(q);gx.beginPath();gx.arc(x,y,6,0,7);gx.fillStyle='#ff9f5a';gx.fill()}}});
  const h=byCode(e.c);
  if(h){gx.shadowColor='#fff0c2';gx.shadowBlur=30;fill(h,'#ffd766');gx.shadowBlur=0;line(h,'#fff',2)}
  if(d3.geoDistance(p,[-rot[0],-rot[1]])<1.5){const [x,y]=proj(p),k=(ms%1200)/1200;
   gx.beginPath();gx.arc(x,y,8,0,7);gx.fillStyle='#ff6b5e';gx.fill();
   gx.beginPath();gx.arc(x,y,10+k*40,0,7);gx.strokeStyle=`rgba(255,240,194,${1-k})`;gx.lineWidth=4;gx.stroke()}
  line({type:'Sphere'},'#e8c878',3);
- const n=DN.of(e.c)+(e.l&&document.body.classList.contains('world')?' ('+e.l+')':'');
+ const n=ti<0?DN.of(e.c):`${DN.of(e.c)}${e.l?' ('+e.l+')':''}. Tanda ${ti+1}, ${new Intl.DateTimeFormat('es',{timeZone:cfg.main,hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(e.t)} en ${info(cfg.main)[1]}. ${e.t<=now?'Ya celebró':'En espera'}`;
  if(n!==gn)$('gname').textContent=gn=n;
 }
 $('bGlobe').onclick=()=>{const off=document.body.classList.toggle('noglobe');$('bGlobe').textContent=off?'Mostrar globo':'Ocultar globo'};
 let festEnd=0,festList=[],wp=null,ft;
+let sel=null,festI=0,nextI=0,shown=null,opts=false;
+const nom=([c,l])=>DN.of(c)+(l?' ('+l+')':'');
+function mark(){
+ $('wlist').querySelectorAll('article').forEach(a=>{const on=shown&&+a.dataset.i===shown.i;a.classList.toggle('sel',!!on);
+  a.querySelectorAll('span').forEach(p=>p.classList.toggle('on',!!on&&+p.dataset.c===shown.j))});
+}
+function choose(i,j){sel={i,j,u:Date.now()+30000};festEnd=0;document.body.classList.remove('fest','noglobe');$('bGlobe').textContent='Ocultar globo'}
+$('wlist').addEventListener('click',ev=>{const a=ev.target.closest('article');if(!a)return;const p=ev.target.closest('span');choose(+a.dataset.i,p?+p.dataset.c:null)});
+$('wlist').addEventListener('keydown',ev=>{if(ev.key==='Enter')ev.target.click()});
+function fillFind(){
+ if(opts)return;opts=true;
+ const l=groups().flatMap((g,i)=>g.c.map((x,j)=>[nom(x),i+':'+j])).sort((a,b)=>a[0].localeCompare(b[0],'es'));
+ $('wfind').innerHTML='<option value="">Busca tu país…</option>'+l.map(([n,v])=>`<option value="${v}">${n}</option>`).join('');
+}
+$('wfind').onchange=()=>{const v=$('wfind').value;if(!v)return;const [i,j]=v.split(':').map(Number);choose(i,j);
+ const a=$('wlist').querySelector(`article[data-i="${i}"]`),w=$('world');if(a)w.scrollTop+=a.getBoundingClientRect().top-w.getBoundingClientRect().top-135};
 function fiesta(x){
  festList=x.c;festEnd=Date.now()+15000;
  $('wfest').firstChild.textContent='¡Feliz '+cfg.year+'!';
@@ -375,14 +404,14 @@ function fiesta(x){
 function drawWorld(now){
  if(!document.body.classList.contains('world'))return;
  const G=groups(),n=G.findIndex(x=>x.t>now),dn=n<0?G.length:n;
- if(wp!==null&&dn===wp+1)fiesta(G[wp]);wp=dn;
+ if(wp!==null&&dn===wp+1){festI=wp;sel=null;fiesta(G[wp])}wp=dn;nextI=n<0?G.length-1:n;fillFind();
  const hm=new Intl.DateTimeFormat('es',{timeZone:cfg.main,weekday:'short',day:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
  const k=n<0?0:Math.ceil((G[n].t-now)/1000);
  $('wnext').textContent=n<0?'Todo el mundo ya está en '+cfg.year:`Tanda ${n+1} de ${G.length} en ${Math.floor(k/86400)}d ${new Date(k*1000).toISOString().slice(11,19)}`;
  let last='';
  const h=G.map((x,i)=>{const s=stage(x.u),head=s!==last?`<h3>${last=s}</h3>`:'',a=Math.abs(x.u);
-  return head+`<article class="${x.t<=now?'done':i===n?'next':''}"><h4>${i+1}. ${hm.format(x.t)} en ${info(cfg.main)[1]}</h4><small>UTC${x.u<0?'−':'+'}${Math.floor(a)}${a%1?':'+String(a%1*60).padStart(2,'0'):''}. ${x.t<=now?'Ya celebró':i===n?'Es la siguiente':'En espera'}</small>${x.c.map(([c,l])=>`<span><img src="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/4x3/${c.toLowerCase()}.svg" alt="" onerror="this.remove()">${DN.of(c)}${l?' ('+l+')':''}</span>`).join('')}</article>`}).join('');
- if(h!==wh){const w=$('world'),top=w.scrollTop,first=!wh;$('wlist').innerHTML=wh=h;const e=$('wlist').querySelector('.next');w.scrollTop=first&&e?e.offsetTop-w.offsetTop-110:top}
+  return head+`<article tabindex="0" data-i="${i}" class="${x.t<=now?'done':i===n?'next':''}"><h4>${i+1}. ${hm.format(x.t)} en ${info(cfg.main)[1]}</h4><small>UTC${x.u<0?'−':'+'}${Math.floor(a)}${a%1?':'+String(a%1*60).padStart(2,'0'):''}. ${x.t<=now?'Ya celebró':i===n?'Es la siguiente':'En espera'}</small>${x.c.map(([c,l],j)=>`<span tabindex="0" data-c="${j}"><img src="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/4x3/${c.toLowerCase()}.svg" alt="" onerror="this.remove()">${DN.of(c)}${l?' ('+l+')':''}</span>`).join('')}</article>`}).join('');
+ if(h!==wh){const w=$('world'),top=w.scrollTop,first=!wh;$('wlist').innerHTML=wh=h;const e=$('wlist').querySelector('.next');w.scrollTop=first&&e?e.offsetTop-w.offsetTop-150:top;mark()}
 }
 $('bWorld').onclick=()=>{wp=null;festEnd=0;document.body.classList.remove('fest');const on=document.body.classList.toggle('world');$('bWorld').textContent=on?'Volver al contador':'Recorrido mundial';wh='';tick()};
 const cv=$('fx'),cx=cv.getContext('2d'),C=['#e8c878','#fff0c2','#ff6b5e','#38c6a0','#5aa9ff','#fff'];
