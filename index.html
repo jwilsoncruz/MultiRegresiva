@@ -134,12 +134,17 @@ canvas#gc{position:static;width:100%;height:auto;display:block;filter:drop-shado
 #wlist article,#wlist span{cursor:pointer}
 #wlist article.sel{outline:3px solid #ff9f5a;opacity:1}
 #wlist span.on{background:#ffd766;color:#061329;border-radius:5px;padding:0 5px}
+#wten{display:none;position:fixed;z-index:3;inset:0;flex-direction:column;align-items:center;justify-content:center;background:#1b0b24ee;pointer-events:none;padding:16px}
+#wten b{font:800 min(70vw,58vh)/1.1 Montserrat,system-ui,sans-serif;color:var(--o2);animation:beat 1s infinite}
+#wten p{font:400 clamp(18px,3vw,40px) Marcellus,Georgia,serif;color:var(--t);max-width:92vw}
+.world.w10:not(.band) #wten{display:flex}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
 <body>
 <canvas id="fx"></canvas>
 <div id="globe"><canvas id="gc" width="600" height="600" role="img" aria-label="Globo terráqueo"></canvas><p id="gname"></p></div>
+<div id="wten" aria-live="assertive"><b></b><p></p></div>
 <div id="wfest" aria-live="assertive"><b></b><p></p></div>
 <main>
 <header><h1 id="brand"></h1></header>
@@ -159,7 +164,7 @@ canvas#gc{position:static;width:100%;height:auto;display:block;filter:drop-shado
 <div>
 <div id="zones"></div>
 <nav style="margin-top:10px"><button id="bWorld">Recorrido mundial</button><button id="bGlobe">Ocultar globo</button><button id="bMode"></button><button id="bScreen">Modo pantalla</button><button id="bObs">Modo OBS</button><button id="bCfg">Configuración</button><button id="bTest">Ensayo</button><button id="bSound"></button><button id="bHelp">Guía rápida</button></nav>
-<footer style="margin-top:8px"><span style="display:block;font:700 clamp(15px,2vw,26px) Montserrat,system-ui,sans-serif;color:var(--o2);opacity:1">En tu TV escribe: n9.cl/cq54c</span>Versión 2.1, 31/12/2026 08:05 (Bolivia). Un producto de <a href="https://jwilsoncruz.github.io/JedisWebSolutions/" target="_blank" rel="noopener" style="color:var(--o);font-weight:600">Jedis Web Solution</a></footer>
+<footer style="margin-top:8px"><span style="display:block;font:700 clamp(15px,2vw,26px) Montserrat,system-ui,sans-serif;color:var(--o2);opacity:1">En tu TV escribe: n9.cl/cq54c</span>Versión 2.2, 01/01/2027 01:43 (Bolivia). Un producto de <a href="https://jwilsoncruz.github.io/JedisWebSolutions/" target="_blank" rel="noopener" style="color:var(--o);font-weight:600">Jedis Web Solution</a></footer>
 </div>
 </main>
 <button id="exit">Salir de pantalla</button>
@@ -405,6 +410,9 @@ function drawWorld(now){
  if(!document.body.classList.contains('world'))return;
  const G=groups(),n=G.findIndex(x=>x.t>now),dn=n<0?G.length:n;
  if(wp!==null&&dn===wp+1){festI=wp;sel=null;fiesta(G[wp])}wp=dn;nextI=n<0?G.length-1:n;fillFind();
+ const q=n<0?0:Math.ceil((G[n].t-now)/1000),on=q>0&&q<=10;
+ document.body.classList.toggle('w10',on);
+ if(on&&$('wten').firstChild.textContent!==String(q)){$('wten').firstChild.textContent=q;$('wten').lastChild.textContent=G[n].c.map(nom).join(', ');document.body.classList.remove('fest');if(!document.body.classList.contains("ten"))tone(q<=3?880:520,.25,.3)}
  const hm=new Intl.DateTimeFormat('es',{timeZone:cfg.main,weekday:'short',day:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
  const k=n<0?0:Math.ceil((G[n].t-now)/1000);
  $('wnext').textContent=n<0?'Todo el mundo ya está en '+cfg.year:`Tanda ${n+1} de ${G.length} en ${Math.floor(k/86400)}d ${new Date(k*1000).toISOString().slice(11,19)}`;
@@ -441,7 +449,7 @@ const F2=['Brand','Msg','Year','Date','Main','Rot','Lock','Obs'];
 $('bCfg').onclick=()=>{F2.forEach(n=>$('c'+n).value=cfg[n.toLowerCase()]);document.querySelectorAll('#list input').forEach(i=>i.checked=cfg.zones.includes(i.value));$('cfg').showModal()};
 $('cancel').onclick=()=>$('cfg').close();
 $('save').onclick=()=>{F2.forEach(n=>{const k=n.toLowerCase(),v=$('c'+n).value;if(v)cfg[k]=v});cfg.rot=Math.max(3,+cfg.rot||8);cfg.lock=Math.max(1,+cfg.lock||2);cfg.zones=[...document.querySelectorAll('#list input:checked')].map(i=>i.value);shift=0;$('bTest').textContent='Ensayo';store();targets();labels();$('cfg').close()};
-$('bTest').onclick=()=>{const nx=document.body.classList.contains('world')&&groups().find(x=>x.t>Date.now());shift=shift?0:nx?nx.t-Date.now()-6000:T[cfg.main]-Date.now()-15000;wp=null;festEnd=0;document.body.classList.remove('fest');P=[];last='';$('bTest').textContent=shift?'Terminar ensayo':'Ensayo'};
+$('bTest').onclick=()=>{const nx=document.body.classList.contains('world')&&groups().find(x=>x.t>Date.now());shift=shift?0:nx?nx.t-Date.now()-12000:T[cfg.main]-Date.now()-15000;wp=null;festEnd=0;document.body.classList.remove('fest');P=[];last='';$('bTest').textContent=shift?'Terminar ensayo':'Ensayo'};
 $('bMode').onclick=()=>{cfg.mode=cfg.mode==='clock'?'count':'clock';store();labels();tick()};
 $('bSound').onclick=()=>{cfg.sound=!cfg.sound;store();labels()};
 $('bHelp').onclick=()=>$('help').showModal();
